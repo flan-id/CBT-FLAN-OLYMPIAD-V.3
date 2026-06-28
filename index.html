@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Script untuk merender simbol matematika (MathJax) -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+    <title>CBT Nasional - Flan Olympiad</title>
+    <style>
+        /* === TEMA OLIMPIADE NASIONAL (PREMIUM) === */
+:root {
+    --primary: #064e3b;    /* Dark Emerald */
+    --secondary: #065f46;  /* Emerald */
+    --accent: #10b981;     /* Bright Emerald */
+    --accent-hover: #059669;
+    --danger: #ef4444;     
+    --success: #10b981;    
+    --bg-body: #f0fdf4;    /* Hint hijau sangat muda untuk background */
+    --card-bg: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #78716c;
+}
+
+
+
+        
+        * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        .hidden { display: none !important; }
+        
+        /* Layouts */
+        .container { max-width: 900px; margin: 0 auto; min-height: 100vh; background: var(--card-bg); box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; padding-bottom: 70px; display: flex; flex-direction: column;}
+        
+        /* Header Formal */
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 4px solid var(--accent); box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+        .header-logo-group { display: flex; align-items: center; gap: 15px; }
+        header img { height: 45px; border-radius: 4px; background: white; padding: 2px;}
+        .header-title-box { display: flex; flex-direction: column; }
+        .header-title { font-weight: 800; font-size: 1.2em; letter-spacing: 0.5px; }
+        .header-subtitle { font-size: 0.75em; color: #cbd5e1; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;}
+        
+        footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 15px; position: absolute; bottom: 0; width: 100%; font-size: 0.85em; border-top: 2px solid var(--secondary);}
+        
+        /* Buttons */
+        .btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 1em; color: white; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 6px rgba(217, 119, 6, 0.3);}
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline { background: transparent; border: 2px solid var(--text-muted); color: var(--text-main); }
+        
+        /* Loading Screen */
+        #loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.98); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; }
+        .loader { width: 50px; aspect-ratio: 1; border-radius: 50%; border: 8px solid; border-color: var(--accent) #0000; animation: l1 1s infinite; }
+        @keyframes l1 {to{transform: rotate(.5turn)}}
+        
+        /* Login Form */
+        .login-wrapper { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTIwIDIwbDExIDExTDIwIDIwbC0xMSAxMUwyMCAyMHoiIHN0cm9rZT0iI2YxZjVmOSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9zdmc+') var(--bg-body); }
+        .login-box { width: 100%; max-width: 420px; background: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border-top: 6px solid var(--primary); text-align: center;}
+        .login-box h2 { color: var(--primary); margin-bottom: 25px; font-weight: 800; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); font-size: 0.9em;}
+        .form-group input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1em; transition: border-color 0.2s; background: #f8fafc;}
+        .form-group input:focus { outline: none; border-color: var(--accent); background: white;}
+        .info-box { margin-top: 25px; padding: 15px; background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 4px; font-size: 0.85em; color: #1e40af; text-align: left;}
+        
+        /* Dashboard */
+        .dashboard-content { padding: 30px 25px; }
+        
+        /* ID Card Style Profile */
+        .id-card { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid #334155; transition: transform 0.2s;}
+        .id-card:hover { transform: translateY(-2px); }
+        .id-info h3 { font-size: 0.9em; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; font-weight: 700; letter-spacing: 1px;}
+        .id-info h2 { font-size: 1.8em; margin: 0 0 5px 0; font-weight: 800;}
+        .id-info p { color: #cbd5e1; font-size: 1em; }
+        .id-badge { background: rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.2);}
+        
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 25px; border: 1px solid #e2e8f0; }
+        .card-header { font-weight: 800; font-size: 1.1em; margin-bottom: 15px; color: var(--primary); display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;}
+        .card-header::before { content: ''; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;}
+        
+        .countdown-box { text-align: center; font-size: 1.4em; font-weight: 800; color: var(--primary); margin-top: 20px; padding: 20px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 8px;}
+        .countdown-label { font-size: 0.6em; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; display: block; margin-top: 5px;}
+
+        /* CBT Page */
+        .cbt-header-info { display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 1.1em;}
+        .timer-box { display: flex; align-items: center; gap: 8px; color: var(--danger); background: #fee2e2; padding: 8px 15px; border-radius: 20px; font-weight: 800;}
+        
+        .question-container { padding: 30px 25px; flex-grow: 1;}
+        .question-text { font-size: 1.15em; font-weight: 600; color: var(--primary); margin-bottom: 25px; line-height: 1.7; text-align: justify;}
+        
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-label { display: flex; align-items: center; padding: 16px 20px; background: white; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s; font-weight: 500;}
+        .option-label:hover { border-color: var(--accent); background: #fffbeb; }
+        .option-label.selected { border-color: var(--accent); background: #fef3c7; box-shadow: 0 0 0 1px var(--accent);}
+        .option-label input { display: none; }
+        .opt-letter { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; font-weight: 700; margin-right: 15px; color: var(--primary); transition: 0.2s;}
+        .option-label.selected .opt-letter { background: var(--accent); color: white;}
+
+        .cbt-controls { display: flex; justify-content: space-between; padding: 20px 25px; background: white; border-top: 1px solid #e2e8f0; }
+        .btn-nav { padding: 12px 25px; font-size: 0.95em; }
+
+        /* Question Grid (Modal) */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(3px); z-index: 1000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s;}
+        .modal-overlay.active { opacity: 1; pointer-events: all;}
+        .grid-content { background: white; padding: 25px; border-radius: 12px; width: 90%; max-width: 450px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transform: translateY(20px); transition: transform 0.3s;}
+        .modal-overlay.active .grid-content { transform: translateY(0);}
+        
+        .grid-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 15px;}
+        .grid-header h3 { color: var(--primary); font-weight: 800;}
+        .grid-container { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        
+        .q-btn { padding: 12px 0; text-align: center; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; font-weight: 700; color: var(--text-muted); background: white; transition: 0.2s;}
+        .q-btn:hover { border-color: var(--accent); }
+        .q-btn.answered { background: var(--success); border-color: var(--success); color: white; }
+        .q-btn.flagged { background: #f59e0b; border-color: #f59e0b; color: white; }
+        .q-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); color: var(--primary);}
+
+        /* Detail Modal */
+        #profile-details table { width: 100%; border-collapse: collapse; margin-top: 10px;}
+        #profile-details td { padding: 10px 5px; border-bottom: 1px solid #e2e8f0; font-size: 0.95em;}
+        #profile-details td:first-child { font-weight: 600; color: var(--text-muted); width: 40%;}
+    </style>
+</head>
+<body>
+
+<div id="loading-screen" class="hidden">
+    <div class="loader"></div>
+    <h3 style="margin-top: 25px; color: var(--primary); font-weight: 700; letter-spacing: 1px;">MEMUAT SISTEM...</h3>
+    <p style="color: var(--text-muted); font-size: 0.9em; margin-top: 5px;">Menyiapkan dashboard yang nyaman.</p>
+</div>
+
+<div id="login-page" class="container">
+    <header style="justify-content: center;">
+        <div class="header-logo-group">
+<img src="logo.png" alt="Logo">
+            <div class="header-title-box" style="text-align: center;">
+                <span class="header-title">CBT FLAN OLYMPIAD</span>
+                <span class="header-subtitle">babak Final Tingkat Nasional 2026</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="login-wrapper">
+        <div class="login-box">
+            <h2>LOGIN PESERTA</h2>
+            <div class="form-group">
+                <label>USERNAME (E-MAIL AKTIF)</label>
+                <input type="email" id="login-email" placeholder="contoh@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label>PASSWORD / PIN</label>
+                <input type="password" id="login-password" placeholder="Masukkan 6-8 digit PIN" required>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleLogin()">MASUK KE SISTEM</button>
+            
+            <div class="info-box">
+                <b>ℹ Informasi Penting:</b><br>
+                Pastikan Anda login sesuai dengan jadwal. Jika lupa password/username, silakan melapor ke Admin Pengawas.
+            </div>
+        </div>
+    </div>
+    <footer>Hak Cipta &copy; 2026 Flan Olympiad Tingkat Nasional</footer>
+</div>
+
+<div id="dashboard-page" class="container hidden">
+    <header>
+        <div class="header-logo-group">
+<img src="logo.png" alt="Logo">
+            <div class="header-title-box">
+                <span class="header-title">CBT FLAN OLYMPIAD</span>
+                <span class="header-subtitle">Dasbor Peserta</span>
+            </div>
+        </div>
+        <button onclick="handleLogout()" class="btn btn-danger" style="padding: 8px 15px; font-size: 0.8em;">LOGOUT</button>
+    </header>
+    
+    <div class="dashboard-content">
+        <div class="id-card" onclick="document.getElementById('profile-modal').classList.add('active')" title="Klik untuk melihat profil lengkap">
+            <div class="id-info">
+                <h3>KARTU PESERTA NASIONAL</h3>
+                <h2 id="dash-name">[Nama Peserta]</h2>
+                <p id="dash-school">[Asal Sekolah]</p>
+            </div>
+            <div class="id-badge">
+                <div style="font-size: 0.7em; opacity: 0.8;">NOMOR</div>
+                <div style="font-weight: bold; font-size: 1.2em;" id="dash-level">LVL</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">SOP & Peraturan Ujian</div>
+            <p style="font-size: 0.95em; color: var(--text-muted);">
+                Sistem dilengkapi fitur <b>Proctoring Anti-Cheat</b>. Dilarang meminimalkan jendela browser, membuka tab baru, atau menyalin soal. Pelanggaran sistem sebanyak 3 kali akan mengakibatkan <b>diskualifikasi otomatis</b> dan ujian akan langsung dikirim.
+            </p>
+        </div>
+
+        <div class="card" id="exam-card">
+            <div class="card-header">Ujian Aktif: Babak FINAL</div>
+            <p id="exam-info-text" style="font-size: 0.95em; margin-bottom: 20px;">
+                Status Ujian: <span style="color: var(--danger); font-weight: bold;">Belum Dikerjakan</span><br>
+                Durasi Waktu: 90 Menit
+            </p>
+            <button id="btn-start-exam" class="btn btn-primary" style="width: 100%;" onclick="startExam()">MULAI KERJAKAN</button>
+            <div id="countdown-final" class="countdown-box hidden"></div>
+        </div>
+    </div>
+    <footer>Hak Cipta &copy; 2026 Flan Olympiad Tingkat Nasional</footer>
+</div>
+
+<div id="cbt-page" class="container hidden">
+    <header>
+        <div class="header-logo-group">
+<img src="logo.png" alt="Logo">
+            <div class="header-title-box">
+                <span class="header-title">FLAN OLYMPIAD</span>
+                <span class="header-subtitle">Babak FINAL</span>
+            </div>
+        </div>
+        <button onclick="document.getElementById('q-grid-modal').classList.add('active')" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: white;">DAFTAR SOAL ☰</button>
+    </header>
+    
+    <div class="cbt-header-info">
+        <div style="font-size: 0.9em; color: var(--text-muted);">Soal <span style="font-size: 1.5em; color: var(--primary); font-weight: 800;" id="current-q-num">1</span> / 35</div>
+        <div class="timer-box">
+            ⏳ <span id="timer-display">60:00</span>
+        </div>
+    </div>
+
+    <div class="question-container">
+        <div class="question-text" id="question-text">Memuat pertanyaan...</div>
+        <div class="options" id="options-container">
+            </div>
+    </div>
+
+    <div class="cbt-controls">
+        <button class="btn btn-outline btn-nav" onclick="prevQuestion()">◄ SEBELUMNYA</button>
+        <button class="btn btn-nav" style="background: #f59e0b; color: white;" onclick="toggleFlag()">RAGU - RAGU</button>
+        <button class="btn btn-primary btn-nav" id="btn-next" onclick="nextQuestion()">SELANJUTNYA ►</button>
+    </div>
+</div>
+
+<div id="q-grid-modal" class="modal-overlay">
+    <div class="grid-content">
+        <div class="grid-header">
+            <h3>Navigasi Soal</h3>
+            <button onclick="document.getElementById('q-grid-modal').classList.remove('active')" style="border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; color: var(--danger);">✕</button>
+        </div>
+        <div class="grid-container" id="question-grid"></div>
+        <div style="margin-top: 25px; display: flex; justify-content: space-between; font-size: 0.8em; font-weight: 600;">
+            <span style="color: var(--success);">■ Sudah Dijawab</span>
+            <span style="color: #f59e0b;">■ Ragu-Ragu</span>
+            <span style="color: var(--text-muted);">■ Belum Dijawab</span>
+        </div>
+    </div>
+</div>
+
+<div id="profile-modal" class="modal-overlay">
+    <div class="grid-content">
+        <div class="grid-header">
+            <h3>Detail Peserta Nasional</h3>
+            <button onclick="document.getElementById('profile-modal').classList.remove('active')" style="border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; color: var(--danger);">✕</button>
+        </div>
+        <div id="profile-details"></div>
+    </div>
+</div>
+
+<script>
+    // --- 1. DATA PESERTA ---
+    const users = [
+        { email: "ridhocaturpamungkas354@gmail.com", pass: "7282918161", name: "Ridho Catur Pamungkas", city: "Jember", dob: "07/07/2011", religion: "Islam", level: "Level 3", school: "SMPN 03 Tanggul", province: "Jawa Timur" },
+        { email: "kinantiaisyah05@gmail.com", pass: "82929292", name: "Kinanti Aisyah Makailah Putri", city: "Malang", dob: "05/11/2011", religion: "Islam", level: "Level 3", school: "SMP Islam Sabilillah Malang", province: "Jawa Timur" },
+        { email: "barraaghaw@gmail.com", pass: "828292", name: "Barra Agha Wibowo", city: "Kebumen", dob: "20/09/2014", religion: "Islam", level: "Level 2", school: "SDN 1 Kebumen", province: "Jawa Tengah" },
+        { email: "gilangpratamar62@gmail.com", pass: "164343", name: "Admin Operator", city: "Pusat", dob: "-", religion: "-", level: "Admin", school: "Pusat Flan Olympiad", province: "DKI Jakarta" }
+    ];
+
+// --- 2. DATA SOAL ---
+const rawQuestions = [
+    // KATEGORI 1: ALJABAR
+    { q: "Diketahui \\(x\\) adalah bilangan real positif yang memenuhi persamaan \\(\\frac{2^x + 2^{-x}}{2^x - 2^{-x}} = 3\\). Nilai dari \\(4^x + 4^{-x}\\) adalah...", opts: ["2", "5/2", "3", "7/2"], ans: "5/2" },
+    { q: "Jika \\(x\\) dan \\(y\\) adalah bilangan real positif yang memenuhi sistem persamaan \\(x^2 + xy = 10\\) dan \\(y^2 + xy = 15\\), maka nilai dari \\((x + y)^2\\) adalah...", opts: ["5", "15", "25", "35"], ans: "25" },
+    { q: "Diberikan fungsi \\(f(x) = \\frac{x}{x - 1}\\) untuk semua \\(x \\neq 1\\). Hasil dari komposisi fungsi \\(f(f(f(...f(2)...)))\\) sebanyak \\(2026\\) kali adalah...", opts: ["-2", "1", "2", "1/2"], ans: "2" },
+    { q: "Jika \\(a\\) dan \\(b\\) adalah akar-akar dari persamaan kuadrat \\(x^2 - 4x + 1 = 0\\), maka nilai dari \\(a^3 + b^3\\) adalah...", opts: ["52", "56", "64", "76"], ans: "52" },
+    { q: "Nilai real positif \\(x\\) yang memenuhi persamaan irrasional tak hingga \\(x = \\sqrt{20 + \\sqrt{20 + \\sqrt{20 + ...}}}\\) adalah...", opts: ["4", "5", "6", "10"], ans: "5" },
+    { q: "Jika \\(x, y,\\) dan \\(z\\) adalah bilangan real yang memenuhi \\(x + y + z = 3\\), \\(x^2 + y^2 + z^2 = 5\\), dan \\(x^3 + y^3 + z^3 = 7\\), maka nilai dari perkalian \\(xyz\\) adalah...", opts: ["1/6", "1/3", "1/2", "1"], ans: "1/6" },
+    { q: "Banyaknya bilangan bulat \\(x\\) yang memenuhi pertidaksamaan nilai mutlak \\(|x - 2| + |x + 3| \\le 7\\) adalah...", opts: ["6", "7", "8", "9"], ans: "8" },
+    { q: "Diberikan polinomial \\(P(x)\\) berderajat \\(3\\) yang memenuhi \\(P(1) = 2\\), \\(P(2) = 3\\), \\(P(3) = 4\\), dan \\(P(4) = 6\\). Nilai dari \\(P(6)\\) adalah...", opts: ["8", "11", "14", "17"], ans: "14" },
+    { q: "Jika \\(a\\) dan \\(b\\) adalah bilangan real positif dengan syarat \\(a + b = 1\\), maka nilai minimum dari ekspresi aljabar \\((a + \\frac{1}{a})^2 + (b + \\frac{1}{b})^2\\) adalah...", opts: ["17/2", "25/2", "27/2", "16"], ans: "25/2" },
+
+    // KATEGORI 2: TEORI BILANGAN
+    { q: "Angka satuan dari hasil perhitungan \\(2025^{2026} + 2026^{2025}\\) adalah...", opts: ["1", "5", "6", "11"], ans: "1" },
+    { q: "Sisa pembagian jika \\(2^{100}\\) dibagi dengan 7 adalah...", opts: ["1", "2", "3", "4"], ans: "2" },
+    { q: "Banyaknya faktor positif (pembagi) dari bilangan 2024 adalah...", opts: ["8", "12", "16", "24"], ans: "16" },
+    { q: "Dua bilangan prima \\(p\\) dan \\(q\\) memenuhi persamaan \\(p + q = 103\\). Nilai dari hasil kali \\(p \\times q\\) adalah...", opts: ["202", "306", "318", "404"], ans: "202" },
+    { q: "KPK dan FPB dari dua bilangan bulat positif \\(a\\) dan \\(b\\) berturut-turut adalah 120 dan 5. Jika \\(a + b = 55\\), maka selisih mutlak \\(|a - b|\\) adalah...", opts: ["15", "20", "25", "30"], ans: "25" },
+    { q: "Jika \\(x\\) dan \\(y\\) adalah bilangan bulat positif yang memenuhi \\(\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{4}\\), berapakah nilai maksimum yang mungkin untuk \\(x\\)?", opts: ["12", "16", "20", "24"], ans: "20" },
+    { q: "Berapa banyak angka nol berurutan yang berada di bagian paling akhir dari hasil perkalian \\(100!\\) (100 faktorial)?", opts: ["20", "21", "24", "25"], ans: "24" },
+    { q: "Jumlah semua digit dari hasil pengurangan \\(10^{20} - 2026\\) adalah...", opts: ["154", "171", "180", "198"], ans: "171" },
+    { q: "Bilangan bulat tak negatif terkecil \\(x\\) yang memenuhi kekongruenan \\(3x \\equiv 5 \\pmod 7\\) adalah...", opts: ["2", "3", "4", "5"], ans: "4" },
+
+    // KATEGORI 3: GEOMETRI
+    { q: "Dalam sebuah segitiga siku-siku ABC di B, diketahui panjang AB = 8 cm dan BC = 15 cm. Panjang jari-jari lingkaran dalam segitiga tersebut adalah...", opts: ["2 cm", "3 cm", "4 cm", "5 cm"], ans: "3 cm" },
+    { q: "Sebuah bujursangkar memiliki luas 64 cm\\(^2\\). Titik tengah dari setiap sisinya dihubungkan untuk membentuk bujursangkar baru. Luas bujursangkar baru tersebut adalah...", opts: ["16 cm\\(^2\\)", "24 cm\\(^2\\)", "32 cm\\(^2\\)", "48 cm\\(^2\\)"], ans: "32 cm\\(^2\\)" },
+    { q: "Titik A, B, dan C terletak pada sebuah lingkaran berpusat di O. Jika besar sudut pusat \\(\\angle AOC = 100^\\circ\\) (menghadap busur minor AC), maka besar sudut keliling \\(\\angle ABC\\) adalah...", opts: ["40\\(^\\circ\\)", "50\\(^\\circ\\)", "80\\(^\\circ\\)", "100\\(^\\circ\\)"], ans: "50\\(^\\circ\\)" },
+    { q: "Dua buah lingkaran masing-masing memiliki jari-jari 9 cm dan 4 cm serta saling bersinggungan di luar. Panjang garis singgung persekutuan luar kedua lingkaran tersebut adalah...", opts: ["10 cm", "11 cm", "12 cm", "13 cm"], ans: "12 cm" },
+    { q: "Panjang diagonal ruang dari sebuah balok yang memiliki ukuran panjang 4 cm, lebar 3 cm, dan tinggi 12 cm adalah...", opts: ["13 cm", "15 cm", "17 cm", "19 cm"], ans: "13 cm" },
+    { q: "Sebuah segitiga sama sisi memiliki panjang sisi 6 cm. Luas segitiga tersebut adalah...", opts: ["9\\(\\sqrt{3}\\) cm\\(^2\\)", "12\\(\\sqrt{3}\\) cm\\(^2\\)", "18 cm\\(^2\\)", "18\\(\\sqrt{3}\\) cm\\(^2\\)"], ans: "9\\(\\sqrt{3}\\) cm\\(^2\\)" },
+    { q: "Keliling sebuah persegi panjang adalah 40 cm. Luas maksimum yang mungkin dari persegi panjang tersebut adalah...", opts: ["80 cm\\(^2\\)", "96 cm\\(^2\\)", "100 cm\\(^2\\)", "120 cm\\(^2\\)"], ans: "100 cm\\(^2\\)" },
+    { q: "Jika luas permukaan sebuah kubus adalah 294 cm\\(^2\\), maka volume kubus tersebut adalah...", opts: ["216 cm\\(^3\\)", "343 cm\\(^3\\)", "512 cm\\(^3\\)", "729 cm\\(^3\\)"], ans: "343 cm\\(^3\\)" },
+    { q: "Sebuah lingkaran berada tepat di dalam sebuah persegi yang panjang sisinya 14 cm, sehingga lingkaran tersebut menyinggung keempat sisi persegi. Jika \\(\\pi = \\frac{22}{7}\\), luas daerah di dalam persegi tetapi di luar lingkaran adalah...", opts: ["42 cm\\(^2\\)", "56 cm\\(^2\\)", "154 cm\\(^2\\)", "196 cm\\(^2\\)"], ans: "42 cm\\(^2\\)" },
+
+    // KATEGORI 4: KOMBINATORIKA & PELUANG
+    { q: "Banyaknya susunan huruf berbeda yang dapat dibentuk dari kata 'MATEMATIKA' adalah...", opts: ["151.200", "302.400", "453.600", "907.200"], ans: "151.200" },
+    { q: "Dari 10 orang siswa berprestasi, akan dipilih 3 orang untuk mewakili sekolah ke ajang olimpiade. Banyaknya cara pemilihan tersebut adalah...", opts: ["90", "120", "240", "720"], ans: "120" },
+    { q: "Dua buah dadu bersisi enam dilempar secara bersamaan. Peluang munculnya jumlah kedua mata dadu berupa bilangan prima adalah...", opts: ["1/3", "5/12", "1/2", "7/12"], ans: "5/12" },
+    { q: "Di dalam sebuah laci gelap terdapat 10 kaus kaki merah dan 10 kaus kaki biru. Jumlah minimal kaus kaki yang harus diambil tanpa melihat agar pasti mendapatkan setidaknya satu pasang kaus kaki berwarna sama adalah...", opts: ["2", "3", "11", "12"], ans: "3" },
+    { q: "Banyaknya bilangan genap yang terdiri dari 3 angka berbeda yang dapat dibentuk dari angka-angka 1, 2, 3, 4, 5 adalah...", opts: ["12", "24", "36", "60"], ans: "24" },
+    { q: "Dalam sebuah pertemuan terdapat 20 orang. Jika setiap orang saling berjabat tangan tepat satu kali dengan orang lain, maka total jabat tangan yang terjadi adalah...", opts: ["190", "200", "380", "400"], ans: "190" },
+    { q: "Peluang mendapatkan paling sedikit satu sisi Angka (A) pada pelemparan 3 buah keping uang logam secara bersamaan adalah...", opts: ["3/8", "1/2", "5/8", "7/8"], ans: "7/8" },
+    { q: "Berapa banyak rute terpendek dalam sebuah grid koordinat dari titik (0,0) ke titik (4,3) jika hanya diperbolehkan bergerak ke atas atau ke kanan?", opts: ["12", "24", "35", "42"], ans: "35" }
+];
+
+    // --- 3. STATE & CONFIG ---
+    let currentUser = null;
+    let examData = null;
+    let currentQIndex = 0;
+    let timerInterval = null;
+    let cheatWarnings = 0;
+    const EXAM_DURATION = 60 * 60 * 1000; 
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyBqKUB5oDW4E7WtbcKBrLiz71fL0D9kXE6mLt6UmGFVyEydIUeE_FRwiZcn81l_ueW/exec'; // Link dari prompt sebelumnya
+
+    // --- 4. INISIALISASI ---
+    window.onload = () => {
+        const loggedInEmail = sessionStorage.getItem('flan_user_email');
+        if (loggedInEmail) {
+            currentUser = users.find(u => u.email === loggedInEmail);
+            showDashboard();
+        } else {
+            showPage('login-page');
+        }
+    };
+
+    function showPage(pageId) {
+        ['login-page', 'dashboard-page', 'cbt-page'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(pageId).classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    function showLoading(duration, text, callback) {
+        const loader = document.getElementById('loading-screen');
+        loader.querySelector('h3').innerText = text || "MEMUAT SISTEM...";
+        loader.classList.remove('hidden');
+        setTimeout(() => {
+            loader.classList.add('hidden');
+            if (callback) callback();
+        }, duration);
+    }
+
+    // --- 5. LOGIN & DASHBOARD ---
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-password').value;
+
+        if (!email || !pass) {
+  Swal.fire({
+    icon: 'warning',
+    title: 'PERINGATAN',
+    text: 'Mohon lengkapi username dan password',
+    confirmButtonColor: '#0f172a'
+  });
+  return;
+}
+        const user = users.find(u => u.email === email && u.pass === pass);
+        if (user) {
+            showLoading(2500, "OTENTIKASI BERHASIL...", () => {
+                sessionStorage.setItem('flan_user_email', user.email);
+                currentUser = user;
+                showDashboard();
+            });
+        } else {
+  Swal.fire({
+    icon: 'error',
+    title: 'Kredensial Tidak Valid',
+    text: 'Pastikan menggunakan e-mail yang terdaftar.',
+    confirmButtonColor: '#dc2626'
+  });
+}
+    }
+
+    function handleLogout() {
+        if (confirm("Yakin ingin keluar dari sistem?")) {
+            sessionStorage.removeItem('flan_user_email');
+            window.location.reload();
+        }
+    }
+
+    function showDashboard() {
+        showPage('dashboard-page');
+        document.getElementById('dash-name').innerText = currentUser.name;
+        document.getElementById('dash-school').innerText = currentUser.school;
+        document.getElementById('dash-level').innerText = currentUser.level;
+        
+        document.getElementById('profile-details').innerHTML = `
+            <table>
+                <tr><td>Nama Lengkap</td><td>${currentUser.name}</td></tr>
+                <tr><td>Alamat Email</td><td>${currentUser.email}</td></tr>
+                <tr><td>Tempat, Tgl Lahir</td><td>${currentUser.city}, ${currentUser.dob}</td></tr>
+                <tr><td>Agama</td><td>${currentUser.religion}</td></tr>
+                <tr><td>Kategori</td><td>${currentUser.level}</td></tr>
+                <tr><td>Instansi / Sekolah</td><td>${currentUser.school}</td></tr>
+                <tr><td>Provinsi</td><td>${currentUser.province}</td></tr>
+            </table>
+        `;
+        checkExamStatus();
+    }
+
+    function checkExamStatus() {
+        const btnStart = document.getElementById('btn-start-exam');
+        const infoText = document.getElementById('exam-info-text');
+        const countdownBox = document.getElementById('countdown-final');
+        const storageKey = `flan_exam_${currentUser.email}`;
+        let savedState = JSON.parse(localStorage.getItem(storageKey));
+
+        if (currentUser.email === "gilangpratamar62@gmail.com") {
+            btnStart.style.display = "inline-flex";
+            btnStart.innerText = "🛠 MODE OPERATOR AKTIF";
+            btnStart.style.background = "var(--primary)";
+            countdownBox.classList.add('hidden');
+            return;
+        }
+
+        if (savedState && savedState.completed) {
+            btnStart.style.display = "none";
+            infoText.innerHTML = `Status Ujian: <span style="color: var(--success); font-weight: bold;">TELAH DIKERJAKAN</span><br>Terima kasih telah berpartisipasi.`;
+            countdownBox.classList.remove('hidden');
+            startFinalCountdown();
+        } else if (savedState && !savedState.completed) {
+            btnStart.innerText = "LANJUTKAN UJIAN (RESUME)";
+            btnStart.style.background = "#f59e0b"; // Warning color
+        } else {
+            btnStart.innerText = "MULAI KERJAKAN";
+        }
+    }
+
+    function startFinalCountdown() {
+        const finalDate = new Date("June 25, 2026 00:00:00").getTime();
+        const cdBox = document.getElementById('countdown-final');
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = finalDate - now;
+            if (distance < 0) return cdBox.innerHTML = "BABAK FINAL SEDANG BERLANGSUNG!";
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            cdBox.innerHTML = `${days}H : ${hours}J : ${minutes}M : ${seconds}D <span class="countdown-label">Menuju Babak Final</span>`;
+        }, 1000);
+    }
+
+    // --- 6. CBT ENGINE ---
+    function shuffle(arr) {
+        let array = [...arr];
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function startExam() {
+        const storageKey = `flan_exam_${currentUser.email}`;
+        let savedState = JSON.parse(localStorage.getItem(storageKey));
+
+        if (!savedState || currentUser.email === "gilangpratamar62@gmail.com") {
+            let shuffled = shuffle(rawQuestions).map(q => ({ ...q, opts: shuffle(q.opts), userAns: null, flagged: false }));
+            savedState = { startTime: new Date().getTime(), questions: shuffled, completed: false, warnings: 0 };
+            localStorage.setItem(storageKey, JSON.stringify(savedState));
+        }
+
+        examData = savedState;
+        cheatWarnings = examData.warnings || 0;
+        currentQIndex = 0;
+        
+        showLoading(1500, "MENYIAPKAN SOAL...", () => {
+            showPage('cbt-page');
+            startTimer();
+            renderQuestion();
+            renderGrid();
+            enableAntiCheat();
+        });
+    }
+
+    function startTimer() {
+        if(timerInterval) clearInterval(timerInterval);
+        const timerDisplay = document.getElementById('timer-display');
+        
+        timerInterval = setInterval(() => {
+            const timeLeft = EXAM_DURATION - (new Date().getTime() - examData.startTime);
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.innerText = "00:00";
+                Swal.fire({
+  icon: 'warning',
+  title: '⏰ WAKTU HABIS!',
+  text: 'Sistem akan mengumpulkan jawaban Anda secara otomatis.',
+  confirmButtonColor: '#f59e0b',
+  timer: 3000,
+  timerProgressBar: true,
+  showConfirmButton: false
+}).then(() => {
+  submitExam('timeout');
+});
+            } else {
+                const m = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                timerDisplay.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                if(timeLeft < 300000) timerDisplay.parentNode.style.background = "#fca5a5"; // Merah jika < 5 menit
+            }
+        }, 1000);
+    }
+
+    function renderQuestion() {
+        const qData = examData.questions[currentQIndex];
+        document.getElementById('current-q-num').innerText = currentQIndex + 1;
+        document.getElementById('question-text').innerHTML = qData.q; // Ubah innerText jadi innerHTML
+        
+        const optsContainer = document.getElementById('options-container');
+        optsContainer.innerHTML = '';
+        const labels = ['A', 'B', 'C', 'D'];
+        
+        qData.opts.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = `option-label ${qData.userAns === opt ? 'selected' : ''}`;
+            
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = 'answer';
+            radio.value = opt;
+            if (qData.userAns === opt) radio.checked = true;
+            
+            radio.onchange = () => {
+                examData.questions[currentQIndex].userAns = opt;
+                localStorage.setItem(`flan_exam_${currentUser.email}`, JSON.stringify(examData));
+                renderQuestion(); 
+                renderGrid();
+            };
+
+            const letter = document.createElement('div');
+            letter.className = 'opt-letter';
+            letter.innerText = labels[idx];
+
+            label.appendChild(radio);
+            label.appendChild(letter);
+            
+            // Buat span untuk teks opsi agar bisa dirender MathJax
+            const optText = document.createElement('span');
+            optText.innerHTML = opt;
+            label.appendChild(optText);
+            
+            optsContainer.appendChild(label);
+        });
+
+        const btnNext = document.getElementById('btn-next');
+        if (currentQIndex === examData.questions.length - 1) {
+            btnNext.innerHTML = "KUMPULKAN UJIAN ➔";
+            btnNext.className = "btn btn-danger btn-nav";
+        } else {
+            btnNext.innerHTML = "SELANJUTNYA ►";
+            btnNext.className = "btn btn-primary btn-nav";
+        }
+
+        // --- TAMBAHKAN BARIS INI UNTUK MERENDER RUMUS MATEMATIKA ---
+        if (window.MathJax) {
+            MathJax.typesetPromise([document.getElementById('question-text'), document.getElementById('options-container')]).catch((err) => console.log(err.message));
+        }
+    }
+
+
+    function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); renderGrid(); } }
+    
+    function nextQuestion() {
+        if (currentQIndex < examData.questions.length - 1) {
+            currentQIndex++;
+            renderQuestion(); renderGrid();
+        } else {
+            if (confirm("⚠️ PERINGATAN!\nApakah Anda yakin ingin mengumpulkan ujian? Tindakan ini tidak dapat dibatalkan dan Anda tidak bisa kembali mengerjakan soal.")) {
+                submitExam('normal');
+            }
+        }
+    }
+
+    function toggleFlag() {
+        examData.questions[currentQIndex].flagged = !examData.questions[currentQIndex].flagged;
+        localStorage.setItem(`flan_exam_${currentUser.email}`, JSON.stringify(examData));
+        renderGrid();
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById('question-grid');
+        grid.innerHTML = '';
+        examData.questions.forEach((q, idx) => {
+            const btn = document.createElement('div');
+            btn.className = `q-btn ${idx === currentQIndex ? 'active' : ''} ${q.flagged ? 'flagged' : (q.userAns ? 'answered' : '')}`;
+            btn.innerText = idx + 1;
+            btn.onclick = () => {
+                currentQIndex = idx;
+                renderQuestion(); renderGrid();
+                document.getElementById('q-grid-modal').classList.remove('active');
+            };
+            grid.appendChild(btn);
+        });
+    }
+
+    // --- 7. ANTI-CHEAT ---
+    function antiCheatHandler() {
+        if (document.hidden && !document.getElementById('cbt-page').classList.contains('hidden')) {
+            cheatWarnings++;
+            examData.warnings = cheatWarnings;
+            localStorage.setItem(`flan_exam_${currentUser.email}`, JSON.stringify(examData));
+
+            if (cheatWarnings >= 3) {
+                Swal.fire({
+  icon: 'error',
+  title: 'DISKUALIFIKASI!',
+  text: 'Anda terdeteksi keluar dari halaman ujian sebanyak 3 kali. Ujian diselesaikan secara paksa.',
+  confirmButtonColor: '#dc2626',
+  allowOutsideClick: false,
+  allowEscapeKey: false
+}).then(() => {
+  submitExam('forced');
+});
+            } else {
+                Swal.fire({
+  icon: 'warning',
+  title: ` PERINGATAN KEAMANAN (${cheatWarnings}/3)!`,
+  text: 'Dilarang berpindah tab/jendela selama ujian berlangsung.',
+  confirmButtonColor: '#f59e0b',
+  timer: 2500,
+  timerProgressBar: true,
+  showConfirmButton: false
+});
+            }
+        }
+    }
+    function blockActions(e) { if(!document.getElementById('cbt-page').classList.contains('hidden')) e.preventDefault(); }
+    
+    function enableAntiCheat() {
+        document.addEventListener("visibilitychange", antiCheatHandler);
+        document.addEventListener("contextmenu", blockActions);
+        document.addEventListener("copy", blockActions);
+    }
+    function disableAntiCheat() {
+        document.removeEventListener("visibilitychange", antiCheatHandler);
+        document.removeEventListener("contextmenu", blockActions);
+        document.removeEventListener("copy", blockActions);
+    }
+
+    // --- 8. SUBMIT GOOGLE APPS SCRIPT ---
+    function submitExam(reason) {
+        clearInterval(timerInterval);
+        disableAntiCheat();
+        
+        showLoading(0, "MENGIRIM JAWABAN KE SERVER...", () => {
+            let score = 0;
+            let detailJawaban = [];
+            
+            examData.questions.forEach((q, i) => {
+                if (q.userAns === q.ans) score++;
+                // Format jawaban: "1. Jawaban dipilih"
+                detailJawaban.push(`${i + 1}. ${q.userAns ? q.userAns : 'KOSONG'}`);
+            });
+
+            // 1. Simpan status komplit di lokal
+            examData.completed = true;
+            localStorage.setItem(`flan_exam_${currentUser.email}`, JSON.stringify(examData));
+
+            // 2. Siapkan Payload JSON untuk GAS
+            const payload = {
+                nama: currentUser.name,
+                waktu_mulai: new Date(examData.startTime).toLocaleString('id-ID'),
+                waktu_selesai: new Date().toLocaleString('id-ID'),
+                nilai: score,
+                jawaban: JSON.stringify(detailJawaban)
+            };
+
+            // 3. Kirim via Fetch (Method POST, Body JSON String)
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Penting untuk melewati blokir CORS di browser
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8' // GAS menerima ini via e.postData
+                },
+body: JSON.stringify(payload)
+}).then(() => {
+    Swal.fire({
+      icon: 'success',
+      title: '✅ Ujian berhasil dikumpulkan!',
+      text: 'Silakan kembali ke dasbor.',
+      confirmButtonColor: '#4CAF50'
+    }).then(() => {
+      showPage('dashboard-page');
+      showDashboard();
+    });
+}).catch(error => {
+    Swal.fire({
+      icon: 'error',
+      title: '⚠️ Terjadi kendala jaringan',
+      text: 'Status penyelesaian telah tersimpan di sistem lokal. Hubungi admin.',
+      confirmButtonColor: '#dc2626'
+    }).then(() => {
+      showPage('dashboard-page');
+      showDashboard();
+    });
+});
+        });
+    }
+</script>
+</body>
+</html>
